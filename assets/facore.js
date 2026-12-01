@@ -229,6 +229,7 @@
     if (a === 'sal-payable') return { k: 'salpaid', name: 'Salaries paid' };
     if (/^(pf|esi|pt)-payable$/.test(a)) return { k: 'pfesi', name: 'PF, ESI and professional tax' };
     if (a.indexOf('sadv:') === 0) return { k: 'sadv', name: 'Advances to staff' };
+    if (/^gsttds-/.test(a)) return { k: 'gst', name: 'GST' };
     if (/^tds-|^tcs-/.test(a)) return { k: 'tds', name: 'TDS and TCS' };
     if (a === 'round-off') return { k: 'round', name: 'Round off' };
     if (a === 'opening') return { k: 'opening', name: 'Opening balances entered' };

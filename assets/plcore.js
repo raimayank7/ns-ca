@@ -77,6 +77,7 @@
   var NAMES = { sales: ['Sales', 'rev'], 'sales-return': ['Sales returns', 'rev'], purchases: ['Purchases', 'pur'], 'purchase-return': ['Purchase returns', 'pur'],
     cash: ['Cash in hand', 'cash'], bank: ['Bank', 'cash'], 'chq-in': ['Cheques in hand', 'cash'], 'chq-out': ['Cheques issued, not yet cleared', 'ocl'],
     'tds-receivable': ['TDS receivable', 'oca'], 'tds-payable': ['TDS payable', 'ocl'], 'tcs-receivable': ['TCS receivable', 'oca'], 'tcs-payable': ['TCS payable', 'ocl'],
+    'gsttds-igst': ['GST TDS payable: IGST', 'ocl'], 'gsttds-cgst': ['GST TDS payable: CGST', 'ocl'], 'gsttds-sgst': ['GST TDS payable: SGST/UTGST', 'ocl'],   /* section 51 TDS on purchase bills */
     pdd: ['Less: provision for doubtful debts', 'trec'],
     'sal-payable': ['Salary payable', 'ocl'], 'pf-payable': ['PF payable', 'ocl'], 'esi-payable': ['ESI payable', 'ocl'], 'pt-payable': ['Professional tax payable', 'ocl'],   /* WP-5 */   /* WP-3: shown as less from trade receivables */
     'gstcash-igst': ['GST electronic cash ledger: IGST', 'oca'], 'gstcash-cgst': ['GST electronic cash ledger: CGST', 'oca'], 'gstcash-sgst': ['GST electronic cash ledger: SGST/UTGST', 'oca'], 'gstcash-cess': ['GST electronic cash ledger: cess', 'oca'], 'gst-itc-held': ['GST input credit held (rule 37: supplier not paid in 180 days)', 'oca'], opening: ['Opening balances (difference carried to capital)', 'cap'] };   /* opening cash, bank and party balances typed in (user test 2026-11-06: not only parties) */
@@ -270,7 +271,7 @@
     if (g === 'res') return 'gres';
     if (g === 'ltb' || g === 'stb') return 'gloan';
     if (g === 'tpay') return 'gcred';
-    if (k === 'gst' || /^gst-/.test(k) || k === 'tds-payable') return 'gtax';   /* Tally keeps input and output GST under Duties & Taxes */
+    if (k === 'gst' || /^gst-/.test(k) || /^gsttds-/.test(k) || k === 'tds-payable') return 'gtax';   /* Tally keeps input and output GST under Duties & Taxes */
     if (g === 'ocl') return 'gcl';
     if (g === 'ppe') return 'gfa';
     if (g === 'ninv') return 'ginv';

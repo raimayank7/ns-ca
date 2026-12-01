@@ -165,7 +165,7 @@
   function accName(a) {
     if (B.isBank && B.isBank(a)) return B.bankName(a);   /* each bank account by its name (several banks) */
     if (/^p:/.test(a)) { var k = a.slice(2), hit = null; DOCS.some(function (d) { if (d.buyer && B.key(d.buyer.name) === k) { hit = d.buyer.name; return true; } }); return hit || k; }
-    var m = { sales: 'Sales', 'sales-return': 'Sales return', cash: 'Cash', bank: 'Bank', 'round-off': 'Round off', 'tds-receivable': 'TDS receivable', 'tds-payable': 'TDS payable', 'tcs-payable': 'TCS payable', purchases: 'Purchases', 'gst-out-cgst': 'Output CGST', 'gst-out-sgst': 'Output SGST', 'gst-out-utgst': 'Output UTGST', 'gst-out-igst': 'Output IGST', 'gst-in-cgst': 'Input CGST', 'gst-in-sgst': 'Input SGST', 'gst-in-igst': 'Input IGST' };
+    var m = { sales: 'Sales', 'sales-return': 'Sales return', cash: 'Cash', bank: 'Bank', 'round-off': 'Round off', 'tds-receivable': 'TDS receivable', 'tds-payable': 'TDS payable', 'tcs-payable': 'TCS payable', 'gsttds-igst': 'GST TDS payable: IGST', 'gsttds-cgst': 'GST TDS payable: CGST', 'gsttds-sgst': 'GST TDS payable: SGST/UTGST', purchases: 'Purchases', 'gst-out-cgst': 'Output CGST', 'gst-out-sgst': 'Output SGST', 'gst-out-utgst': 'Output UTGST', 'gst-out-igst': 'Output IGST', 'gst-in-cgst': 'Input CGST', 'gst-in-sgst': 'Input SGST', 'gst-in-igst': 'Input IGST' };
     return m[a] || a.replace(/^exp:/, 'Expense: ').replace(/^inc:/, 'Income: ').replace(/-/g, ' ');
   }
 
