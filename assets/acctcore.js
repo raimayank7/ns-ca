@@ -15,7 +15,7 @@
   var B = G.NSBooks || (typeof NSBooks !== 'undefined' ? NSBooks : null), S = G.NSStock || (typeof NSStock !== 'undefined' ? NSStock : null),
     PL = G.NSPL || (typeof NSPL !== 'undefined' ? NSPL : null);
   function num(v) { var n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isFinite(n) ? n : 0; }
-  function r2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function r2(n) { return Math.round((+n + Number.EPSILON) * 100) / 100; }
   function key(s) { return String(s || '').trim().toLowerCase().replace(/\s+/g, ' '); }
   function bizOk(d, biz) { return !biz || key(d.seller && d.seller.name) === key(biz); }
   function fyOf(iso) { var y = +String(iso).slice(0, 4), m = +String(iso).slice(5, 7); if (m < 4) y--; return y + '-' + String(y + 1).slice(2); }
