@@ -282,7 +282,7 @@
       V.body + (V.sheet ? '<div class="fr-print">' + V.sheet + '</div>' : '');
   }, function (pane) {
     var s = $('[data-frpre]', pane);
-    if (s) s.addEventListener('change', function () { var p = X.presets(NS.today())[s.value]; if (p) { A.range(p[0], p[1]); A.show(); } });
+    if (s) s.addEventListener('change', function () { var p = X.presets(NS.today())[s.value]; if (p) { A.range(p[0], p[1], s.value); A.show(); } });
     var pb = $('[data-fmpdf]', pane); if (pb) pb.addEventListener('click', function () {
       var n = $('.fr-print > .stsheet', pane).cloneNode(true); n.classList.add('lg-paper');
       NS.sharePdf([n], X.fileName(A.bizName()) + '-' + { mfg: 'manufacturing-account', firm: 'appropriation-and-partners-capital', rp: 'receipts-and-payments' }[view] + '-' + A.range()[1], 'a4', M('t_' + view), '');

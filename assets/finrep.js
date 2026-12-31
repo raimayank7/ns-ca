@@ -357,7 +357,7 @@
       '<div class="fr-print">' + sheet(C, rows) + '</div>';
   }, function (pane) {
     var s = $('[data-frpre]', pane);
-    if (s) s.addEventListener('change', function () { var p = presets(NS.today())[s.value]; if (p) { A.range(p[0], p[1]); A.show(); } });
+    if (s) s.addEventListener('change', function () { var p = presets(NS.today())[s.value]; if (p) { A.range(p[0], p[1], s.value); A.show(); } });
     $$('[data-tbs]', pane).forEach(function (e) { e.addEventListener('change', function () {
       var f = e.getAttribute('data-tbs'); tbp[f] = f === 'sk' ? e.checked : e.value; each = tbp.lv === 'ledger';
       try { localStorage.setItem(TBK, JSON.stringify(tbp)); } catch (x) {}
@@ -424,7 +424,7 @@
       '<details class="card"><summary><b>' + esc(A.T('help')) + '</b></summary><p>' + esc(T('help1')) + '</p><p>' + esc(T('help2')) + '</p><p>' + esc(T('help3')) + '</p></details>';
   }, function (pane) {
     var s = $('[data-frpre]', pane);
-    if (s) s.addEventListener('change', function () { var p = presets(NS.today())[s.value]; if (p) { A.range(p[0], p[1]); A.show(); } });
+    if (s) s.addEventListener('change', function () { var p = presets(NS.today())[s.value]; if (p) { A.range(p[0], p[1], s.value); A.show(); } });
     $$('[data-frcl]', pane).forEach(function (b) { b.addEventListener('click', function () { clForm(b.getAttribute('data-frcl')); }); });
     $$('[data-frclgo]', pane).forEach(function (b) { b.addEventListener('click', function () { var k = $('#fr-kind', pane); clForm(k ? k.value : 'capin'); }); });
   });
@@ -526,7 +526,7 @@
       '<div class="tbl-wrap"><div class="lg-print"><div class="stsheet sh lg-rep" dir="ltr" data-sheet>' + bizHead('GROUP SUMMARY: ' + gTitle(g, true).toUpperCase(), A.ldate(r[0]) + ' to ' + A.ldate(r[1])) + body + NS.creditLine('st-ft') + '</div></div></div>';
   }, function (pane, arg) {
     var g = (arg || 'oth').split(/[\/?]/)[0], s = $('[data-frpre]', pane);
-    if (s) s.addEventListener('change', function () { var p = presets(NS.today())[s.value]; if (p) { A.range(p[0], p[1]); A.show(); } });
+    if (s) s.addEventListener('change', function () { var p = presets(NS.today())[s.value]; if (p) { A.range(p[0], p[1], s.value); A.show(); } });
     var pb = $('[data-gspdf]', pane); if (pb) pb.addEventListener('click', function () { var n = $('.lg-print > .stsheet', pane).cloneNode(true); n.classList.add('lg-paper'); NS.sharePdf([n], fileName(A.bizName()) + '-group-summary-' + g, 'a4', NS.t('rp.gsum'), ''); });
     var xb = $('[data-gsxl]', pane); if (xb) xb.addEventListener('click', function () {
       var S = gsumData(g), rows = [['Group summary: ' + gTitle(g, true), S.r[0] + ' to ' + S.r[1]], ['Account', 'Opening', 'Dr/Cr', 'Debit', 'Credit', 'Closing', 'Dr/Cr']], dc = function (v) { return v > 0.004 ? 'Dr' : v < -0.004 ? 'Cr' : ''; };
@@ -560,7 +560,7 @@
       '<div class="tbl-wrap"><div class="lg-print"><div class="stsheet sh lg-rep" dir="ltr" data-sheet>' + bizHead('GROUP VOUCHERS: ' + gTitle(g, true).toUpperCase(), A.ldate(r[0]) + ' to ' + A.ldate(r[1])) + body + NS.creditLine('st-ft') + '</div></div></div>';
   }, function (pane, arg) {
     var g = (arg || 'oth').split(/[\/?]/)[0], s = $('[data-frpre]', pane);
-    if (s) s.addEventListener('change', function () { var p = presets(NS.today())[s.value]; if (p) { A.range(p[0], p[1]); A.show(); } });
+    if (s) s.addEventListener('change', function () { var p = presets(NS.today())[s.value]; if (p) { A.range(p[0], p[1], s.value); A.show(); } });
     var xb = $('[data-gvxl]', pane); if (xb) xb.addEventListener('click', function () {
       var V = gvchData(g), rows = [['Group vouchers: ' + gTitle(g, true), V.r[0] + ' to ' + V.r[1]], ['Date', 'Voucher', 'Voucher no.', 'Account', 'Debit', 'Credit', 'Narration']];
       V.rows.forEach(function (x) { rows.push([x.date, A.enName(x.d), x.d.no || x.d.billNo || '', x.en, x.dr || '', x.cr || '', x.d.narr || '']); });

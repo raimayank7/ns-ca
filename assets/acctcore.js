@@ -101,7 +101,7 @@
   }
   /* Income-tax depreciation by block (WDV at the block rate) for one financial year: [{ rate, open, addFull, addHalf, sales, dep, close, gain }] */
   function taxBlocks(docs, biz, fy) {
-    var A = assets(docs, biz), first = A.reduce(function (m, a) { var f = fyOf(a.date); return !m || f < m ? f : m; }, ''), close = {}, out = [];
+    var A = assets(docs, biz), first = A.reduce(function (m, a) { if (!a.date) return m; var f = fyOf(a.date); return !m || f < m ? f : m; }, ''), close = {}, out = [];
     if (!first) return out;
     for (var y = first, n = 0; y <= fy && n < 120; y = nextFy(y), n++) {
       var st = fyStart(y), en = fyEnd(y), by = {};
